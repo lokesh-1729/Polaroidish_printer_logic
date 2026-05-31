@@ -1,0 +1,320 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5e6e8 0%, #f9f3f0 50%, #e8f0f5 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Logo Section */
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Polaroid Frame */
+.polaroid-frame {
+    background: white;
+    padding: 12px 12px 20px 12px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: inline-block;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo svg {
+    display: block;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #333;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* Main Title */
+.main-title {
+    font-size: 48px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 8px;
+    text-align: center;
+
+}
+
+.subtitle {
+    font-size: 14px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #666;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Card Container */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 48px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.card.hidden {
+    display: none;
+}
+
+.card-title {
+    font-size: 32px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 400;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.card-description {
+    font-size: 25px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #666;
+    margin-bottom: 32px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Input Group */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 15px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.input-group input:focus {
+    border-color: #FF6B4A;
+    box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.1);
+}
+
+.input-group input.error {
+    border-color: #ff4444;
+    animation: shake 0.5s;
+}
+
+/* Button Styles */
+.btn-primary {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Times New Roman', Times, serif;
+    color: white;
+    background: linear-gradient(135deg, #FF6B4A 0%, #FF8A6B 100%);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 107, 74, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 107, 74, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Printing Screen Styles */
+#printingScreen {
+    text-align: center;
+}
+
+.printing-animation {
+    margin-bottom: 32px;
+}
+
+/* Printer Icon Animation */
+.printer-icon {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.printer-body {
+    position: relative;
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(135deg, #FF6B4A 0%, #FF8A6B 100%);
+    border-radius: 8px;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(255, 107, 74, 0.3);
+}
+
+.printer-top {
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    right: 10px;
+    height: 8px;
+    background: #0073CF;
+    border-radius: 4px 4px 0 0;
+}
+
+.printer-paper {
+    position: absolute;
+    bottom: -20px;
+    left: 15px;
+    right: 15px;
+    height: 30px;
+    background: white;
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    animation: printPaper 2s ease-in-out infinite;
+}
+
+@keyframes printPaper {
+    0%, 100% {
+        bottom: -20px;
+    }
+    50% {
+        bottom: -35px;
+    }
+}
+
+/* Loading Dots */
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.loading-dots span {
+    width: 10px;
+    height: 10px;
+    background: #FF6B4A;
+    border-radius: 50%;
+    animation: bounce 1.4s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.printing-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c2c2c;
+    margin-bottom: 12px;
+}
+
+.printing-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 32px;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FF6B4A 0%, #FF8A6B 100%);
+    border-radius: 4px;
+    width: 0%;
+}
+
+@keyframes fillProgress {
+    0% {
+        width: 0%;
+    }
+    100% {
+        width: 100%;
+    }
+}
+
+/* Shake Animation */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .card {
+        padding: 32px 24px;
+    }
+   
+    .main-title {
+        font-size: 36px;
+    }
+   
+    .card-title {
+        font-size: 24px;
+    }
+}
+

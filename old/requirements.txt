@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+requests
+Pillow>=9.0.0
+pywin32
+python-dotenv
+python-multipart
+requests
+jinja2

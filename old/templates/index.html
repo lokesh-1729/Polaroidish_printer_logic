@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Photo Booth Printer</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #f5f5f5;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #333;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📸 Photo Booth Printer</h1>
+
+    <form id="form">
+        <input type="text" id="orderCode" placeholder="Scan or Enter Code" autofocus required />
+        <br><br>
+        <button type="submit">Print Photos</button>
+    </form>
+
+    <div id="result"></div>
+
+<script>
+    const form = document.getElementById("form");
+    const button = document.querySelector("button");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const orderCode = document.getElementById("orderCode").value;
+
+        button.disabled = true;
+        button.innerText = "Processing...";
+
+        document.getElementById("result").innerText = "Printing in progress...";
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/process", {
+                method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ order_code: orderCode })
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerText = data.message;
+
+        } catch (err) {
+            document.getElementById("result").innerText = "Error occurred!";
+        }
+
+        button.disabled = false;
+        button.innerText = "Print Photos";
+    });
+</script>
+
+</body>
+</html>
